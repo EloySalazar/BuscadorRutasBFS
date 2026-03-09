@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="800.0" prefWidth="1300.0" style="-fx-background-color: #121212;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="buscadorrutasbfs.main.java.com.buscador.grafos.vista.VentanaPrincipal">
+    
+    <!-- HEADER NARANJA -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: #1a1a1a; -fx-border-color: #f97316; -fx-border-width: 0 0 2 0;">
+            <children>
+                <Label style="-fx-text-fill: #f97316; -fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 0 0 0 25;" text="🔍 BFS VISUAL" />
+                <Label style="-fx-text-fill: #888888; -fx-font-size: 14px; -fx-padding: 0 0 0 15;" text="buscador de rutas" />
+            </children>
+        </HBox>
+    </top>
+    
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <HBox spacing="0" BorderPane.alignment="CENTER">
+            <!-- PANEL LATERAL OSCURO -->
+            <VBox prefWidth="280.0" spacing="15" style="-fx-background-color: #1a1a1a; -fx-border-color: #333333; -fx-border-width: 0 1 0 0; -fx-padding: 20;">
+                <children>
+                    <Label style="-fx-text-fill: #f97316; -fx-font-size: 11px; -fx-font-weight: bold;" text="CONFIGURACIÓN" />
+                    
+                    <!-- Tipo de grafo -->
+                    <VBox spacing="8">
+                        <Label style="-fx-text-fill: #cccccc; -fx-font-size: 13px;" text="Tipo de grafo" />
+                        <HBox spacing="15">
+                            <RadioButton fx:id="rbNoDirigido" selected="true" style="-fx-text-fill: #cccccc;" text="No Dirigido">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="tgTipoGrafo" />
+                                </toggleGroup>
+                            </RadioButton>
+                            <RadioButton fx:id="rbDirigido" style="-fx-text-fill: #cccccc;" text="Dirigido" toggleGroup="$tgTipoGrafo" />
+                        </HBox>
+                        <Button onAction="#handleCambiarTipoGrafo" prefWidth="280.0" style="-fx-background-color: #333333; -fx-text-fill: #f97316; -fx-background-radius: 6; -fx-border-color: #f97316; -fx-border-radius: 6;" text="Cambiar tipo" />
+                    </VBox>
+                    
+                    <Separator style="-fx-background-color: #333333;" />
+                    
+                    <!-- Agregar nodo -->
+                    <VBox spacing="8">
+                        <Label style="-fx-text-fill: #cccccc; -fx-font-size: 13px;" text="➕ Nuevo nodo" />
+                        <HBox spacing="10">
+                            <TextField fx:id="txtNodo" prefHeight="35.0" promptText="Etiqueta (A, B...)" style="-fx-background-color: #121212; -fx-text-fill: white; -fx-background-radius: 6; -fx-border-color: #f97316; -fx-border-radius: 6;" HBox.hgrow="ALWAYS" />
+                            <Button onAction="#handleAgregarNodo" prefHeight="35.0" prefWidth="60.0" style="-fx-background-color: #f97316; -fx-text-fill: #121212; -fx-background-radius: 6; -fx-font-weight: bold;" text="➕" />
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- Agregar arista -->
+                    <VBox spacing="8">
+                        <Label style="-fx-text-fill: #cccccc; -fx-font-size: 13px;" text="🔗 Nueva conexión" />
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <ComboBox fx:id="cmbOrigenArista" prefWidth="80.0" promptText="Origen" style="-fx-background-color: #121212; -fx-text-fill: white; -fx-background-radius: 6; -fx-border-color: #f97316; -fx-border-radius: 6;" />
+                            <Label style="-fx-text-fill: #f97316; -fx-font-size: 16px;" text="→" />
+                            <ComboBox fx:id="cmbDestinoArista" prefWidth="80.0" promptText="Destino" style="-fx-background-color: #121212; -fx-text-fill: white; -fx-background-radius: 6; -fx-border-color: #f97316; -fx-border-radius: 6;" />
+                            <Button onAction="#handleAgregarArista" prefHeight="35.0" prefWidth="60.0" style="-fx-background-color: #f97316; -fx-text-fill: #121212; -fx-background-radius: 6; -fx-font-weight: bold;" text="🔗" />
+                        </HBox>
+                    </VBox>
+                    
+                    <Separator style="-fx-background-color: #333333;" />
+                    
+                    <!-- Búsqueda -->
+                    <VBox spacing="8">
+                        <Label style="-fx-text-fill: #cccccc; -fx-font-size: 13px;" text="🎯 Buscar ruta" />
+                        <HBox spacing="8">
+                            <ComboBox fx:id="cmbOrigen" prefWidth="100.0" promptText="Origen" style="-fx-background-color: #121212; -fx-text-fill: white; -fx-background-radius: 6; -fx-border-color: #f97316; -fx-border-radius: 6;" />
+                            <Label style="-fx-text-fill: #f97316; -fx-font-size: 16px;" text="→" />
+                            <ComboBox fx:id="cmbDestino" prefWidth="100.0" promptText="Destino" style="-fx-background-color: #121212; -fx-text-fill: white; -fx-background-radius: 6; -fx-border-color: #f97316; -fx-border-radius: 6;" />
+                        </HBox>
+                        <HBox spacing="8">
+                            <Button onAction="#handleBuscar" prefHeight="38.0" prefWidth="135.0" style="-fx-background-color: #f97316; -fx-text-fill: #121212; -fx-background-radius: 6; -fx-font-weight: bold;" text="🔍 Buscar" />
+                            <Button onAction="#handleVerPasoAPaso" prefHeight="38.0" prefWidth="135.0" style="-fx-background-color: #333333; -fx-text-fill: #f97316; -fx-background-radius: 6; -fx-border-color: #f97316; -fx-border-radius: 6;" text="👣 Paso a paso" />
+                        </HBox>
+                    </VBox>
+                    
+                    <Separator style="-fx-background-color: #333333;" />
+                    
+                    <!-- Acciones de archivo -->
+                    <HBox spacing="8">
+                        <Button onAction="#handleGuardar" prefHeight="38.0" prefWidth="90.0" style="-fx-background-color: #333333; -fx-text-fill: #f97316; -fx-background-radius: 6; -fx-border-color: #f97316; -fx-border-radius: 6;" text="💾 Guardar" />
+                        <Button onAction="#handleCargar" prefHeight="38.0" prefWidth="90.0" style="-fx-background-color: #333333; -fx-text-fill: #f97316; -fx-background-radius: 6; -fx-border-color: #f97316; -fx-border-radius: 6;" text="📂 Cargar" />
+                        <Button onAction="#handleLimpiar" prefHeight="38.0" prefWidth="90.0" style="-fx-background-color: #f97316; -fx-text-fill: #121212; -fx-background-radius: 6; -fx-font-weight: bold;" text="🗑️ Nuevo" />
+                    </HBox>
+                    
+                    <!-- Mensaje de estado -->
+                    <VBox VBox.vgrow="ALWAYS" />
+                    <Label fx:id="lblMensaje" style="-fx-text-fill: #f97316; -fx-font-size: 12px; -fx-padding: 10 0;" text="✓ Listo" />
+                </children>
+            </VBox>
+            
+            <!-- ÁREA DE VISUALIZACIÓN (sin panel de resultados) -->
+            <VBox spacing="15" HBox.hgrow="ALWAYS" style="-fx-background-color: #121212; -fx-padding: 20;">
+                <children>
+                    <Label style="-fx-text-fill: #f97316; -fx-font-size: 16px; -fx-font-weight: bold;" text="🎨 VISUALIZACIÓN DEL GRAFO" />
+                    
+                    <!-- Canvas para el grafo (grande) -->
+                    <Pane fx:id="panelGrafico" VBox.vgrow="ALWAYS" style="-fx-background-color: #1a1a1a; -fx-background-radius: 12; -fx-border-color: #f97316; -fx-border-radius: 12;" />
+                    
+                    <!-- Panel paso a paso (oculto inicialmente) -->
+                    <VBox fx:id="panelPasoAPaso" managed="false" spacing="8" style="-fx-background-color: #1a1a1a; -fx-background-radius: 12; -fx-border-color: #f97316; -fx-border-radius: 12; -fx-padding: 15;" visible="false">
+                        <children>
+                            <Label style="-fx-text-fill: #f97316; -fx-font-size: 11px; -fx-font-weight: bold;" text="EXPLICACIÓN PASO A PASO" />
+                            <TextArea fx:id="txtPasoAPaso" editable="false" prefHeight="80.0" style="-fx-background-color: #121212; -fx-text-fill: white; -fx-background-radius: 6; -fx-border-color: #f97316; -fx-border-radius: 6;" wrapText="true" />
+                            <HBox alignment="CENTER" spacing="10">
+                                <children>
+                                    <Button fx:id="btnPasoAnterior" onAction="#handlePasoAnterior" prefWidth="100.0" style="-fx-background-color: #333333; -fx-text-fill: #f97316; -fx-background-radius: 6;" text="← Anterior" />
+                                    <Label fx:id="lblPasoActual" style="-fx-text-fill: #f97316; -fx-font-weight: bold;" text="Paso 0/0" />
+                                    <Button fx:id="btnPaoSiguiente" onAction="#handlePaoSiguiente" prefWidth="100.0" style="-fx-background-color: #333333; -fx-text-fill: #f97316; -fx-background-radius: 6;" text="Siguiente →" />
+                                    <Button onAction="#handleCerrarPasoAPaso" style="-fx-background-color: #f97316; -fx-text-fill: #121212; -fx-background-radius: 6; -fx-font-weight: bold;" text="Cerrar" />
+                                </children>
+                            </HBox>
+                        </children>
+                    </VBox>
+                </children>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
